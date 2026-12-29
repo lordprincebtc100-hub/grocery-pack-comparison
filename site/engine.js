@@ -48,6 +48,58 @@ function parse(value, [label, precision, min, max]) {
     );
   return Number(whole + fraction.padEnd(Number(precision), "0"));
 }
+// Minimise actual checkout cost over whole packs, allowing combinations of sizes.
+// Rescale by the GCD of pack weights; the ceiling target preserves exact coverage.
+// For each remaining weight r, try buying one pack and the optimal smaller
+// residual. Equal costs prefer less surplus, then fewer packs, then row order.
+// Costs and weights stay exact integers within the validated domain.
+function gcd(a, b) {
+  while (b) [a, b] = [b, a % b];
+  return a;
+}
+function cheapestCombination(goal, rows) {
+  const scale = rows.map(([weight]) => weight).reduce(gcd);
+  const target = Math.ceil(goal / scale);
+  const weights = rows.map(([weight]) => weight / scale);
+  const costs = rows.map(([, cost]) => cost);
+  const total = new Float64Array(target + 1);
+  const grams = new Uint32Array(target + 1);
+  const packs = new Uint32Array(target + 1);
+  const choice = new Uint8Array(target + 1);
+  for (let r = 1; r <= target; r++) {
+    let bestCost = Infinity, bestWeight = Infinity, bestCount = Infinity;
+    for (let i = 0; i < rows.length; i++) {
+      const remaining = Math.max(0, r - weights[i]);
+      const c = costs[i] + total[remaining];
+      const w = weights[i] + grams[remaining];
+      const n = packs[remaining] + 1;
+      if (c < bestCost || (c === bestCost &&
+          (w < bestWeight || (w === bestWeight && n < bestCount)))) {
+        bestCost = c;
+        bestWeight = w;
+        bestCount = n;
+        choice[r] = i;
+      }
+    }
+    total[r] = bestCost;
+    grams[r] = bestWeight;
+    packs[r] = bestCount;
+  }
+  const counts = new Array(rows.length).fill(0);
+  for (let r = target; r > 0;) {
+    const i = choice[r];
+    counts[i]++;
+    r = Math.max(0, r - weights[i]);
+  }
+  return {
+    counts,
+    cost: money(total[target]),
+    extra: grams[target] * scale - goal,
+    savings: null,
+    costCents: total[target],
+  };
+}
+
 export function calculate(inputs, entries) {
   if (!Array.isArray(entries) || entries.length < 1 || entries.length > 50)
     throw Error("Include 1 to 50 rows.");
@@ -74,9 +126,11 @@ export function calculate(inputs, entries) {
     };
   });
   const best = Math.min(...options.map((o) => o.total));
+  const combination = cheapestCombination(goal, rows);
+  combination.savings = money(best - combination.costCents);
   return [
     money(best),
-    "Lowest checkout total",
+    "Lowest single-size checkout total",
     options.map((o) => [
       o.total === best ? "Lowest total" : "Alternative",
       o.packs +
@@ -87,5 +141,7 @@ export function calculate(inputs, entries) {
         " per kg",
       money(o.total),
     ]),
+    null,
+    combination,
   ];
 }
