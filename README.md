@@ -16,7 +16,7 @@ Choose the cheaper whole-pack purchase. Show every tied winner, excess weight an
 
 Open the app and select **Try example**. These are fictional inputs for checking the calculation. Two 400 g packs cost 6.00 and leave 50 g extra. The larger pack costs less per kilogram but requires 6.50 at checkout.
 
-The release passes this example when the headline reads **6.00**, all rows appear in the breakdown and editing any input hides the previous result. No adoption or impact figures have been assumed.
+The example passes when the headline reads **6.00**, all rows appear in the breakdown and editing any input hides the previous result. No adoption or impact figures have been assumed.
 
 ### Compare two options
 
@@ -77,5 +77,8 @@ Open http://127.0.0.1:8080. For GitHub Pages select GitHub Actions under Setting
 
 ## Unconfirmed requirements
 
-The target country, language and accessibility requirements, deployment owner, budget, deadlines, compliance review and any provider contracts remain unknown. This is a single-user starter for evaluation. Confirm these details and conduct user acceptance testing before an operational rollout.
+The target country, language and accessibility requirements, deployment owner, budget, deadlines, compliance review and any provider contracts remain unknown. This release targets individual, browser-only use. Confirm these details and conduct user acceptance testing before an operational rollout.
 
+## Release and privacy
+
+Check weights and checkout prices. Promotions and mixed packs are excluded. See the [deployment, data handling and recovery checklist](RELEASE.md).
