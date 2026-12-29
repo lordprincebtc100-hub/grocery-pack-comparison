@@ -1,12 +1,14 @@
 # Grocery Pack Comparison
 
-**Which pack costs less at checkout?** Shoppers comparing different package sizes often have to work out both the unit price and how many whole packs they need.
+## Project description
 
-## Project brief
+Compare pack sizes to find the lowest checkout cost for the amount of food you need.
 
-Intended users are household grocery buyers. Compare the same food by weight. Enter prices in one currency. Each option assumes you buy only that pack size.
+Enter the weight you need in grams, then add each pack’s weight and price. The calculator rounds up to whole packs of each size and shows the total price, cost per kilogram and leftover quantity. A larger bag can be cheaper per kilogram and still cost more today.
 
-**V1 must deliver** — Choose the cheaper whole-pack purchase. Show every tied winner, excess weight and cost per kilogram. Users can add, remove and edit rows, calculate, clear, load a worked example and print the result.
+## What you can do
+
+Choose the cheaper whole-pack purchase. Show every tied winner, excess weight and cost per kilogram. Users can add, remove and edit rows, calculate, clear, load a worked example and print the result.
 
 **Outside v1** — Mixing pack sizes, coupons, stock feeds and shopping cart integration. No account, cloud sync or third-party integration.
 
