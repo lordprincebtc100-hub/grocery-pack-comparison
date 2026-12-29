@@ -1,5 +1,9 @@
 # Grocery Pack Comparison
 
+[Open calculator](https://grocery-pack-comparison.humaneadage4096.chatgpt.site)
+
+**Scenario** · You need 10% more food (rounded up to grams). The comparison keeps all other inputs fixed. Save plan downloads the current inputs and labels as unencrypted JSON. Open saved plan validates the file and recalculates results. Pinned comparisons are temporary.
+
 Compare pack sizes to find the lowest checkout cost for the amount of food you need.
 
 Enter the weight you need in grams, then add each pack’s weight and price. The calculator rounds up to whole packs of each size and shows the total price, cost per kilogram and leftover quantity. A larger bag can be cheaper per kilogram and still cost more today.
