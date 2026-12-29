@@ -53,3 +53,9 @@ test("reject malformed shapes and preserve the original inputs", () => {
   calculate(options, rows);
   assert.deepEqual(example, copy);
 });
+
+test("Whole-pack rounding", () => {
+  const packs = [[400, 3], [500, 4]];
+  assert.equal(calculate([400], packs)[0], "3.00");
+  assert.equal(calculate([401], packs)[0], "4.00");
+});

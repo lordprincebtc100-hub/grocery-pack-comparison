@@ -1,10 +1,14 @@
 # Grocery Pack Comparison
 
-## Project description
-
 Compare pack sizes to find the lowest checkout cost for the amount of food you need.
 
 Enter the weight you need in grams, then add each pack’s weight and price. The calculator rounds up to whole packs of each size and shows the total price, cost per kilogram and leftover quantity. A larger bag can be cheaper per kilogram and still cost more today.
+
+## Whole-pack rounding
+
+At 400 g one pack costs 3.00. At 401 g the same option requires two packs, so a 500 g pack at 4.00 becomes cheaper.
+
+[Calculation](site/engine.js) · [Regression test](tests/engine.test.js) · [Portfolio](https://github.com/lordprincebtc100-hub/data-analysis-portfolio)
 
 ## What you can do
 
@@ -74,10 +78,6 @@ python3 -m http.server 8080 --bind 127.0.0.1 --directory site
 ```
 
 Open http://127.0.0.1:8080. For GitHub Pages select GitHub Actions under Settings → Pages, then run **Test and publish** manually from main. Pushes run tests only.
-
-## Unconfirmed requirements
-
-The target country, language and accessibility requirements, deployment owner, budget, deadlines, compliance review and any provider contracts remain unknown. This release targets individual, browser-only use. Confirm these details and conduct user acceptance testing before an operational rollout.
 
 ## Release and privacy
 
