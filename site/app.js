@@ -81,7 +81,7 @@ function show() {
   dirty();
   try {
     const rows = Array.from(entries.children, read);
-    const [value, label, items, summary] = calculate(
+    const [value, label, items, summary, combination] = calculate(
       read(find("#settings")),
       rows.map((r) => r.slice(1)),
     );
@@ -96,13 +96,31 @@ function show() {
       );
       result.append(line);
     });
+    const mixed = element("section");
+    mixed.id = "mixedPacks";
+    mixed.append(
+      element("b", "Best combination of whole packs"),
+      element("p", combination.cost + " checkout total · " +
+        combination.extra + " g extra · " + combination.savings +
+        " saved versus the cheapest single-size choice"),
+    );
+    const shoppingList = element("ul");
+    combination.counts.forEach((count, i) => {
+      if (count) shoppingList.append(element("li",
+        count + " × " + (rows[i][0].trim() || "Row " + (i + 1)) +
+        " (" + rows[i][1] + " g each)"));
+    });
+    mixed.append(shoppingList, element("small",
+      "Assumes each listed option is available in any whole-pack quantity; no promotions, stock or delivery charges."));
+    result.append(mixed);
     const alternative = element("section");
     alternative.id = "scenario";
     alternative.append(element("b", "What if?"), element("p", scenario));
     try {
-      const [total, metric, changes, detail] = stress(read(find("#settings")), rows.map(r => r.slice(1)));
+      const [total, metric, changes, detail, mixedScenario] = stress(read(find("#settings")), rows.map(r => r.slice(1)));
       alternative.append(element("div", metric + " · " + total));
       if (detail) alternative.append(element("small", detail));
+      alternative.append(element("p", "Best combination: " + mixedScenario.cost + " · " + mixedScenario.extra + " g extra"));
       const breakdown = element("details");
       breakdown.append(element("summary", "Scenario breakdown"));
       changes.forEach(([state, note, amount], i) => {

@@ -16,9 +16,9 @@ At 400 g one pack costs 3.00. At 401 g the same option requires two packs, so a 
 
 ## What you can do
 
-Choose the cheaper whole-pack purchase. Show every tied winner, excess weight and cost per kilogram. Users can add, remove and edit rows, calculate, clear, load a worked example and print the result.
+Choose the cheaper whole-pack purchase. Includes an exact mixed-pack checkout optimiser, an itemised shopping list and savings versus the cheapest single-size purchase. Equal costs prefer less leftover weight, then fewer packs, then row order. Show every tied single-size winner, excess weight and cost per kilogram. Users can add, remove and edit rows, calculate, clear, load a worked example and print the result.
 
-**Outside v1** — Mixing pack sizes, coupons, stock feeds and shopping cart integration. No account, cloud sync or third-party integration.
+**Outside v1** — Coupons, stock feeds and shopping cart integration. No account, cloud sync or third-party integration.
 
 ## Acceptance example
 
@@ -53,7 +53,7 @@ The HTTPS host serves static files only. The DOM holds one editable plan plus an
 | Pack weight (g) | 1 to 1000000, up to 0 decimal places |
 | Price per pack | 0 to 1000000, up to 2 decimal places |
 
-`site/engine.js` parses decimal text to scaled integers, validates ranges and calculates the report. `site/app.js` reads the form and renders text safely. A recalculation visits each row a bounded number of times. Runtime and report space grow linearly with the row count.
+`site/engine.js` parses decimal text to scaled integers, validates ranges and calculates the report. `site/app.js` reads the form and renders text safely. Single-size comparison is linear in row count. The mixed-pack comparison uses dynamic programming over remaining target units, reduced by the greatest common divisor of listed pack weights. Runtime is O(target units × row count) and working space O(target units), bounded by the validated one-million-gram target and 50 options. All cost comparisons use integer cents; ties prefer least extra weight and then fewest packs.
 
 **Trust boundary** — No login or backend. Anyone with access to the tab can read the plan. No app storage, analytics or submission endpoints. The host may log page requests. Browser history restoration and print files are outside the app’s control. Use a private device, avoid identifiers and protect printouts.
 
@@ -85,4 +85,13 @@ Open http://127.0.0.1:8080. For GitHub Pages select GitHub Actions under Setting
 
 ## Release and privacy
 
-Check weights and checkout prices. Promotions and mixed packs are excluded. See the [deployment, data handling and recovery checklist](RELEASE.md).
+Check weights and checkout prices. Promotions, stock restrictions and delivery charges are excluded. Mixed packs assume all options are available in unlimited whole-pack quantities. See the [deployment, data handling and recovery checklist](RELEASE.md).
+
+## Mix-and-match acceptance check
+
+Enter a 1,000 g target, a 600 g pack at 3.00 and a 400 g pack at 2.50.
+The cheapest single-size option costs 6.00, but one of each covers exactly
+1,000 g for 5.50 — a 0.50 checkout saving. The new shopping list visibly identifies
+both selections. Equal-cost solutions prefer less surplus, then fewer packs;
+free packs are valid. Compare identical foods only and confirm shop availability.
+This is a reproducible fictional comparison, not observed customer savings.
